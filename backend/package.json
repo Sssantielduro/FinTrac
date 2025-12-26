@@ -1,0 +1,17 @@
+{
+  "name": "santi-money-tracker-backend",
+  "version": "1.0.0",
+  "description": "Backend Cloud Functions for Santi Money Tracker",
+  "main": "index.js",
+  "scripts": {
+    "deploy:robinhood-login": "gcloud functions deploy robinhoodLogin --runtime nodejs20 --trigger-http --allow-unauthenticated --region us-central1 --source=.",
+    "deploy:robinhood-balance": "gcloud functions deploy getRobinhoodBalance --runtime nodejs20 --trigger-http --allow-unauthenticated --region us-central1 --source=.",
+    "deploy:all": "npm run deploy:robinhood-login && npm run deploy:robinhood-balance"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^3.3.0",
+    "firebase-admin": "^12.0.0",
+    "axios": "^1.6.2",
+    "uuid": "^9.0.1"
+  }
+}
